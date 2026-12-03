@@ -1,0 +1,578 @@
+<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><title>대전빵시투어 경쟁 비교 MVP 발표 (미리보기)</title><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap'><style>*{margin:0}body{background:#2B2F45;counter-reset:page;padding:24px 0;zoom:.5}body>section{width:1920px;height:1080px;position:relative;overflow:hidden;margin:0 auto 32px}aside{display:none}
+:root{
+  --navy:#141A3D;
+  --light:#F6F7FB;
+  --paper:#FFFFFF;
+  --ink:#171A2B;
+  --soft:#3A4057;
+  --line:#E2E5EE;
+  --blue:#3D4BFF;
+  --blue-soft:#E9EBFF;
+  --teal:#0B7F74;
+  --teal-soft:#E3F4F2;
+  --green:#15803D;
+  --green-soft:#E5F4EA;
+  --red:#C9343A;
+  --red-soft:#FBE8E9;
+  --on-dark:#E8EAF7;
+}
+body{font-family:'Noto Sans KR',Arial,sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+section{padding:128px 128px 160px;background:var(--light);color:var(--ink);font-family:'Noto Sans KR',Arial,sans-serif;box-sizing:border-box;counter-increment:page;display:flex;flex-direction:column}
+section.dark{background:var(--navy);color:var(--on-dark)}
+.eyebrow{font-size:28px;font-weight:700;color:var(--blue);margin:0 0 16px;letter-spacing:1px}
+.dark .eyebrow{color:#9AA4FF}
+h1{font-size:96px;font-weight:900;line-height:1.15;margin:0;color:#FFFFFF}
+h2{font-size:64px;font-weight:900;line-height:1.2;margin:0 0 24px;color:var(--ink)}
+.dark h2{color:#FFFFFF}
+.lead{font-size:32px;line-height:1.5;color:var(--soft);margin:0 0 40px;width:1500px}
+.dark .lead{color:var(--on-dark)}
+.pg{position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:var(--soft)}
+.pg::after{content:counter(page)}
+.dark .pg{color:#9AA4FF}
+.src{position:absolute;left:128px;bottom:64px;width:1400px;font-size:24px;color:var(--soft);margin:0}
+
+.cover-sub{font-size:40px;font-weight:700;color:var(--on-dark);margin:32px 0 0;line-height:1.4}
+.cover-meta{font-size:28px;color:#9AA4FF;margin:48px 0 0}
+.cover-bar{width:160px;height:12px;background:var(--blue);border-radius:6px;margin:0 0 40px}
+
+.row{display:flex;gap:32px;align-items:stretch}
+.card{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:40px;box-sizing:border-box;animation:rise .5s ease-out both;animation-delay:calc(var(--i) * 120ms)}
+.card h3{font-size:40px;font-weight:900;margin:0 0 16px;line-height:1.3;color:var(--ink)}
+.card .body{font-size:28px;line-height:1.55;color:var(--soft);margin:0}
+.card .tag{display:inline-block;font-size:24px;font-weight:700;border-radius:999px;padding:4px 18px;margin:0 0 20px;background:var(--blue-soft);color:var(--blue)}
+.card.us{border-color:var(--teal);border-top-width:10px}
+.card.us .tag{background:var(--teal-soft);color:var(--teal)}
+.card.them{border-color:var(--green);border-top-width:10px}
+.card.them .tag{background:var(--green-soft);color:var(--green)}
+.card.bad{border-color:var(--red);border-top-width:10px}
+.card.bad .tag{background:var(--red-soft);color:var(--red)}
+.card.good{border-color:var(--blue);border-top-width:10px}
+.big{font-size:72px;font-weight:900;line-height:1.1;margin:0 0 12px;color:var(--blue)}
+.card.us .big{color:var(--teal)}
+.card.them .big{color:var(--green)}
+
+.who{display:flex;gap:32px}
+.who .card{padding:48px}
+.who .card h3{font-size:44px}
+
+table.cmp{width:1664px;font-size:30px;color:var(--ink)}
+table.cmp tr.head{background:var(--navy)}
+table.cmp th{color:#FFFFFF;font-weight:700;text-align:left}
+table.cmp tr.alt{background:var(--paper)}
+.key{display:flex;gap:40px;margin:0 0 24px}
+.key p{font-size:26px;font-weight:700;margin:0}
+.key .k-us{color:var(--teal)}
+.key .k-them{color:var(--green)}
+
+.steps{display:flex;align-items:center;gap:16px}
+.step{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:32px 24px;box-sizing:border-box;text-align:center;animation:rise .5s ease-out both;animation-delay:calc(var(--i) * 120ms)}
+.step .n{font-size:28px;font-weight:900;color:var(--blue);margin:0 0 8px}
+.step h3{font-size:34px;font-weight:900;margin:0 0 12px;color:var(--ink)}
+.step .body{font-size:24px;line-height:1.5;color:var(--soft);margin:0}
+.step.hot{border-color:var(--red);border-width:4px}
+.step.hot .n{color:var(--red)}
+.step .flag{display:inline-block;font-size:24px;font-weight:700;color:#FFFFFF;background:var(--red);border-radius:999px;padding:2px 16px;margin:0 0 12px}
+.arrow{width:40px;height:24px;background:var(--soft)}
+
+.list3{display:flex;flex-direction:column;gap:24px}
+.item{display:flex;gap:32px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:24px 36px;animation:rise .5s ease-out both;animation-delay:calc(var(--i) * 120ms)}
+.item .no{flex:0 0 auto;width:88px;height:88px;border-radius:44px;background:var(--blue);color:#FFFFFF;font-size:44px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0}
+.item.red .no{background:var(--red)}
+.item h3{font-size:40px;font-weight:900;margin:0 0 8px;color:var(--ink)}
+.item .body{font-size:28px;line-height:1.5;color:var(--soft);margin:0}
+.extra{font-size:26px;color:var(--soft);margin:24px 0 0}
+
+.quote{font-size:56px;font-weight:900;line-height:1.35;color:#FFFFFF;margin:0 0 32px;width:1500px}
+.demo-link{display:inline-block;font-size:32px;font-weight:700;color:var(--navy);background:#FFFFFF;border-radius:999px;padding:16px 40px;margin:24px 0 0}
+
+section{--acc:var(--blue);--acc-soft:var(--blue-soft)}
+section.them{--acc:var(--green);--acc-soft:var(--green-soft)}
+section.us{--acc:var(--teal);--acc-soft:var(--teal-soft)}
+section.them .eyebrow,section.us .eyebrow{color:var(--acc)}
+.h2s{font-size:52px;font-weight:900;line-height:1.2;margin:0 0 24px;color:var(--ink)}
+.pc{display:flex;gap:40px;align-items:flex-start}
+.pc-left{flex:1.15;display:flex;flex-direction:column;gap:14px}
+.pc-right{flex:1;background:var(--paper);border:2px solid var(--line);border-top:10px solid var(--acc);border-radius:24px;padding:24px 32px}
+.price{font-size:64px;font-weight:900;line-height:1.1;color:var(--acc);margin:0}
+.kv{display:flex;gap:16px;align-items:flex-start}
+.kv .k{flex:0 0 128px;font-size:24px;font-weight:700;color:var(--acc);background:var(--acc-soft);border-radius:10px;padding:4px 0;text-align:center;margin:0}
+.kv .v{flex:1;font-size:28px;line-height:1.4;margin:0;color:var(--ink)}
+.vs{font-size:24px;line-height:1.4;color:var(--soft);margin:4px 0 0}
+.course-h{font-size:26px;font-weight:700;color:var(--acc);margin:0 0 6px}
+ol.course{font-size:28px;line-height:1.45;margin:0 0 10px;padding-left:44px;color:var(--ink)}
+.note{font-size:24px;line-height:1.4;color:var(--soft);margin:0}
+.pc-right.two{padding:20px 32px}
+.pc-right.two ol.course{font-size:26px;line-height:1.32;margin:0 0 6px}
+.bottom2{display:flex;gap:24px;margin-top:20px}
+.mini{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 24px}
+.mini .mk{font-size:24px;font-weight:700;color:var(--acc);margin:0 0 4px}
+.mini .mv{font-size:26px;line-height:1.5;color:var(--ink);margin:0}
+.rv{display:flex;flex-direction:column;gap:12px}
+.rv-item{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px 24px;animation:rise .5s ease-out both;animation-delay:calc(var(--i) * 100ms)}
+.rv-top{display:flex;gap:12px;align-items:center;margin:0 0 4px}
+.rtag{font-size:24px;font-weight:700;border-radius:999px;padding:0 14px;margin:0;background:var(--blue-soft);color:var(--blue)}
+.rtag.bad{background:var(--red-soft);color:var(--red)}
+.rtag.half{background:#EFE8FF;color:#5B2BC9}
+.rdate{font-size:26px;font-weight:700;color:var(--ink);margin:0}
+.rtext{font-size:26px;line-height:1.5;color:var(--ink);margin:0}
+.rsrc{font-size:24px;line-height:1.4;color:var(--soft);margin:4px 0 0}
+.gl{display:flex;flex-direction:column;gap:14px}
+.gi{display:flex;gap:24px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:18px 28px;animation:rise .5s ease-out both;animation-delay:calc(var(--i) * 100ms)}
+.gi .no{flex:0 0 auto;width:56px;height:56px;border-radius:28px;background:var(--red);color:#FFFFFF;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0}
+.gi.fx .no{background:var(--green)}
+.gi h3{font-size:34px;font-weight:900;line-height:1.3;margin:0 0 6px;color:var(--ink)}
+.gi .gb{font-size:26px;line-height:1.5;color:var(--soft);margin:0}
+.gi .lab{font-size:24px;font-weight:700;color:var(--teal);margin:6px 0 0}
+.gi .lab.talk{color:var(--blue)}
+.gi .lab.mine{color:#5B2BC9}
+.kpis{display:flex;gap:24px;margin:0 0 36px}
+.kpi{flex:1;background:var(--paper);border:2px solid var(--line);border-top:8px solid var(--blue);border-radius:20px;padding:20px 28px}
+.kpi .kk{font-size:24px;font-weight:700;color:var(--soft);margin:0 0 4px}
+.kpi .kn{font-size:52px;font-weight:900;color:var(--ink);margin:0}
+.bars{display:flex;flex-direction:column;gap:18px;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:28px 36px}
+.bar{display:flex;align-items:center;gap:24px}
+.bar .bn{flex:0 0 420px;font-size:28px;font-weight:700;margin:0;color:var(--ink)}
+.bar .bt{flex:1;height:36px;background:var(--light);border-radius:8px}
+.bar .bf{height:36px;border-radius:8px;background:var(--green)}
+.bar.us .bf{background:var(--blue)}
+.bar .bv{flex:0 0 160px;font-size:28px;font-weight:900;text-align:right;margin:0;color:var(--ink)}
+.ai-rules{display:flex;gap:16px;flex-wrap:wrap;margin:28px 0 0}
+.ai-rules p{font-size:24px;font-weight:700;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 18px;margin:0;color:var(--ink)}
+.verdict{display:flex;gap:16px;margin:20px 0 0}
+.verdict p{font-size:26px;font-weight:700;border-radius:14px;padding:10px 20px;margin:0}
+.verdict .ok{background:var(--teal-soft);color:var(--teal)}
+.verdict .re{background:var(--blue-soft);color:var(--blue)}
+.verdict .hold{background:var(--red-soft);color:var(--red)}
+
+/* 12장 압축판 (12/02) */
+.h2m{font-size:52px;font-weight:900;line-height:1.2;margin:0 0 16px;color:var(--ink)}
+.two-col{display:flex;gap:28px;align-items:stretch}
+.col{flex:1;background:var(--paper);border:2px solid var(--line);border-top:10px solid var(--acc);border-radius:24px;padding:20px 28px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+.col.them{--acc:var(--green);--acc-soft:var(--green-soft)}
+.col.us{--acc:var(--teal);--acc-soft:var(--teal-soft)}
+.col-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.col-name{font-size:30px;font-weight:900;line-height:1.25;margin:0;color:var(--ink)}
+.col-price{font-size:44px;font-weight:900;margin:0;color:var(--acc);white-space:nowrap}
+.ln{font-size:26px;line-height:1.45;margin:0;color:var(--ink)}
+.ln b{color:var(--acc)}
+.ln.muted{color:var(--soft)}
+.t-good{color:var(--blue)}
+.t-bad{color:var(--red)}
+.t-half{color:#5B2BC9}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.gc{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--red);border-radius:16px;padding:12px 20px}
+.gc h3{font-size:28px;font-weight:900;line-height:1.3;margin:0 0 4px;color:var(--ink)}
+.gc .ln{color:var(--soft)}
+.sumbar{background:var(--navy);border-radius:16px;padding:14px 24px;margin:16px 0 0}
+.sumbar p{font-size:26px;line-height:1.4;color:#FFFFFF;margin:0}
+.sumbar b{color:#9AA4FF}
+table.fx{width:1664px;font-size:28px;color:var(--ink)}
+table.fx tr.head{background:var(--navy)}
+table.fx th{color:#FFFFFF;font-weight:700;text-align:left}
+table.fx tr.first{background:#E9EBFF}
+.mini-k{display:flex;gap:16px;margin:0 0 20px}
+.mini-k .kpi{padding:12px 20px;border-top-width:6px}
+.mini-k .kk{font-size:24px}
+.mini-k .kn{font-size:40px}
+.cmp-wrap{display:flex;gap:32px;align-items:flex-start}
+.cmp-wrap .bars{flex:0 0 620px;gap:14px;padding:20px 24px}
+.cmp-wrap .bar .bn{flex:0 0 230px;font-size:24px}
+.cmp-wrap .bar .bv{flex:0 0 120px;font-size:24px}
+.cmp-wrap .bar .bt,.cmp-wrap .bar .bf{height:28px}
+table.cmp2{width:1012px;font-size:28px;color:var(--ink)}
+table.cmp2 tr.head{background:var(--navy)}
+table.cmp2 th{color:#FFFFFF;font-weight:700;text-align:left}
+table.cmp2 tr.alt{background:var(--paper)}
+.vstep{display:flex;flex-direction:column;gap:8px}
+.vs-i{display:flex;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:6px 16px}
+.vs-i .vn{flex:0 0 auto;width:44px;height:44px;border-radius:22px;background:var(--blue);color:#FFFFFF;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0}
+.vs-i.hot{border-color:var(--red);border-width:3px}
+.vs-i.hot .vn{background:var(--red)}
+.box-t{font-size:30px;font-weight:900;margin:0 0 10px;color:var(--ink)}
+.endband{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--navy);border-radius:24px;padding:28px 40px;margin:24px 0 0}
+.endband .eq{font-size:40px;font-weight:900;color:#FFFFFF;margin:0}
+.endband .el{font-size:28px;font-weight:700;color:var(--navy);background:#FFFFFF;border-radius:999px;padding:12px 32px;margin:0;white-space:nowrap}
+
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* 코스 안내 상자 (5·6쪽) */
+.course{background:var(--acc-soft);border-radius:16px;padding:10px 20px;display:flex;flex-direction:column;gap:6px}
+.course-t{font-size:26px;font-weight:900;line-height:1.3;margin:0;color:var(--acc)}
+.course-g{display:flex;gap:24px}
+.course-c{flex:1;display:flex;flex-direction:column;gap:2px}
+.stop{font-size:27px;font-weight:700;line-height:1.25;margin:0;color:var(--ink)}
+.stop b{color:var(--acc);font-weight:900}
+.course-n{font-size:24px;line-height:1.35;margin:0;color:var(--soft)}.col.cc{gap:4px}
+
+/* 영상 장의 MVP 열기 칸 */
+.cta{background:var(--navy);border-radius:20px;padding:16px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:4px 0 0}
+.cta .eq{font-size:30px;font-weight:900;line-height:1.3;color:#FFFFFF;margin:0}
+.cta .el{font-size:28px;font-weight:700;color:var(--navy);background:#FFFFFF;border-radius:999px;padding:12px 32px;margin:0;white-space:nowrap}.vfull{font-size:26px;font-weight:800;color:#FFFFFF;background:#FF2D6F;border-radius:999px;padding:10px 24px;margin:0;white-space:nowrap}
+.vfull a{color:#FFFFFF}
+section.vfs{padding:0;background:#000000}
+
+/* 마지막 장: MVP 화면 열기 */
+section.mvpo{background:var(--navy);justify-content:center}
+section.mvpo .eyebrow{color:#AFC0FF}
+.mo-t{font-size:96px;font-weight:900;line-height:1.15;margin:0 0 28px;color:#FFFFFF}
+.mo-s{font-size:32px;line-height:1.4;margin:0 0 56px;color:#C9CEF0}
+.mo-b{font-size:44px;font-weight:900;color:var(--navy);background:#FFFFFF;border-radius:999px;padding:24px 56px;margin:0;align-self:flex-start;white-space:nowrap}
+.mo-b a{color:var(--navy)}
+section.mvpo .pg{color:#C9CEF0}
+/* 12쪽: 배운 점 두 칸 + 다음 단계 한 줄 */
+.endx .end-top{margin:0 0 28px}
+.endx .card{padding:36px 40px}
+.endx .card h3{font-size:44px}
+.endx .card .body{font-size:30px;color:var(--ink)}
+.endx .end-next{flex:0 0 auto;display:flex;flex-direction:column;gap:24px}
+.nx-head{display:flex;align-items:center;gap:24px}
+.nx-head .tag{margin:0}
+.nx-head h3{margin:0}
+.nx-row{display:flex;gap:24px}
+.nx{flex:1;display:flex;align-items:center;gap:18px;background:var(--teal-soft);border-radius:18px;padding:20px 24px}
+.nx-n{flex:0 0 auto;width:56px;height:56px;border-radius:28px;background:var(--teal);color:#FFFFFF;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0}
+.nx-t{font-size:32px;font-weight:700;line-height:1.3;color:var(--ink);margin:0}</style></head><body>
+<section id="cover" class="dark" data-transition="fade" style="justify-content:center">
+<div class="cover-bar"></div>
+<p class="eyebrow">대⁠전⁠시⁠티⁠투⁠어 · 대⁠전⁠빵⁠시⁠투⁠어 · 여⁠행 에⁠이⁠전⁠트 실⁠습 발⁠표</p>
+<h1>대⁠전⁠빵⁠시⁠투⁠어<br>경⁠쟁 비⁠교 M⁠V⁠P</h1>
+<p class="cover-sub">혼⁠자 오⁠는 빵 여⁠행⁠객⁠에⁠게⁠, 우⁠리 투⁠어⁠는 지⁠금 고⁠를 만⁠한 상⁠품⁠일⁠까⁠?</p>
+<p class="cover-meta">2⁠0⁠2⁠6⁠-⁠1⁠2⁠-⁠0⁠2 · 발⁠표⁠: [⁠이⁠름⁠]</p>
+<div class="pg"></div>
+<aside>안녕하세요. 저는 대전시티투어의 대전빵시투어를 맡은 여행 에이전트 입장에서, 경쟁 빵투어와 우리 상품을 한 화면에서 비교하는 MVP를 만들었습니다. 오늘은 이 MVP로 무엇을 알아냈는지, 그리고 우리가 먼저 고칠 점이 무엇인지 말씀드리겠습니다.</aside>
+</section>
+
+<section id="problem">
+<p class="eyebrow">문⁠제</p>
+<h2>두 사⁠람⁠이 같⁠은 데⁠서 막⁠혀 있⁠었⁠어⁠요</h2>
+<p class="lead">고⁠객⁠은 고⁠르⁠지 못⁠하⁠고⁠, 직⁠원⁠은 매⁠번 손⁠으⁠로 비⁠교⁠하⁠고 있⁠었⁠어⁠요⁠.</p>
+<div class="who">
+<div class="card us" style="--i:0">
+<p class="tag">우⁠리 고⁠객</p>
+<h3>혼⁠자⁠서⁠는 어⁠느 빵⁠집⁠을 갈⁠지 못 정⁠하⁠는 2⁠0⁠~⁠3⁠0⁠대 1⁠인 여⁠행⁠객</h3>
+<p class="body">안⁠내 코⁠스⁠를 따⁠라⁠가⁠고 싶⁠어 해⁠요⁠. 그⁠래⁠서 "⁠어⁠떤 투⁠어⁠가 나⁠한⁠테 맞⁠지⁠?⁠"⁠를 비⁠교⁠하⁠고 고⁠르⁠는 게 첫 관⁠문⁠이⁠에⁠요⁠.</p>
+</div>
+<div class="card good" style="--i:1">
+<p class="tag">우⁠리 직⁠원</p>
+<h3>경⁠쟁⁠사⁠와 우⁠리 상⁠세⁠페⁠이⁠지⁠를 매⁠일 손⁠으⁠로 맞⁠춰 보⁠는 상⁠품⁠기⁠획⁠팀</h3>
+<p class="body">가⁠격⁠·⁠코⁠스⁠·⁠출⁠발⁠·⁠후⁠기⁠를 표 두 개⁠로 눈⁠으⁠로 비⁠교⁠해⁠요⁠. 일⁠주⁠일⁠에 약 6⁠0⁠분⁠이 들⁠어⁠요⁠(⁠가⁠정⁠)⁠.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>먼저 문제입니다. 우리 고객은 혼자서는 어느 빵집을 갈지 못 정해서 안내 코스를 따라가고 싶은 20~30대 1인 여행객입니다. 그리고 우리 직원은 경쟁사와 우리 상세페이지를 매일 손으로 맞춰 보느라 일주일에 한 시간쯤을 쓰고 있었습니다. 이 시간은 제 어림이라 가정이라고 적었습니다.</aside>
+</section>
+
+<section id="mvp">
+<p class="eyebrow">만⁠든 것</p>
+<h2 class="h2m">한 화⁠면⁠에⁠서 비⁠교⁠하⁠고⁠, 고⁠칠 점⁠까⁠지</h2>
+<p class="lead" style="margin:0 0 20px">경⁠쟁 빵⁠투⁠어⁠(⁠연⁠트⁠래⁠블 빵⁠티⁠칸 순⁠례⁠버⁠스⁠)⁠와 우⁠리 빵⁠시⁠투⁠어⁠를 나⁠란⁠히 놓⁠은 내⁠부⁠용 화⁠면⁠이⁠에⁠요⁠.</p>
+<div class="mini-k">
+<div class="kpi"><p class="kk">조⁠사⁠일</p><p class="kn">2⁠0⁠2⁠6⁠-⁠1⁠1⁠-⁠2⁠6</p></div>
+<div class="kpi"><p class="kk">경⁠쟁⁠사 수</p><p class="kn">1⁠곳</p></div>
+<div class="kpi"><p class="kk">비⁠교⁠한 상⁠품</p><p class="kn">4⁠개</p></div>
+<div class="kpi"><p class="kk">"⁠못 찾⁠음⁠" 칸</p><p class="kn">3⁠칸</p></div>
+</div>
+<div class="row">
+<div class="card good" style="--i:0;padding:28px"><p class="tag">0⁠1</p><h3>상⁠품 비⁠교</h3><p class="body">숫⁠자 요⁠약⁠·⁠가⁠격 그⁠래⁠프⁠·⁠상⁠품 카⁠드 4⁠장⁠, 검⁠색⁠·⁠걸⁠러 보⁠기</p></div>
+<div class="card good" style="--i:1;padding:28px"><p class="tag">0⁠2</p><h3>후⁠기 요⁠약</h3><p class="body">연⁠트⁠래⁠블 1⁠0⁠개⁠, 우⁠리 5⁠개⁠를 좋⁠음⁠·⁠아⁠쉬⁠움⁠으⁠로 나⁠눠 요⁠약</p></div>
+<div class="card good" style="--i:2;padding:28px"><p class="tag">0⁠3 · 0⁠4</p><h3>아⁠쉬⁠운 점⁠·⁠개⁠선⁠점</h3><p class="body">비⁠교⁠와 후⁠기⁠에⁠서 찾⁠은 7⁠가⁠지⁠와 해⁠결 방⁠안</p></div>
+<div class="card good" style="--i:3;padding:28px"><p class="tag">도⁠구</p><h3>A⁠I 보⁠내⁠기 전 확⁠인</h3><p class="body">홍⁠보 문⁠구⁠를 올⁠리⁠기 전⁠에 A⁠I⁠에⁠게 확⁠인⁠받⁠는 버⁠튼</p></div>
+</div>
+<div class="pg"></div>
+<aside>그래서 만든 것이 이 MVP입니다. 경쟁 빵투어인 연트래블 빵티칸 순례버스와 우리 빵시투어를 한 화면에 나란히 놓았습니다. 맨 위에는 숫자 요약이 있습니다. 조사일은 11월 26일, 경쟁사 한 곳, 비교한 상품 네 개이고, 아직 못 찾은 칸이 세 칸 남아 있습니다. 그 아래에 상품 비교, 후기 요약, 아쉬운 점과 개선점, 그리고 홍보 문구를 올리기 전에 AI로 확인받는 버튼이 있습니다. 발표 마지막에 실제 화면을 보여 드리겠습니다.</aside>
+</section>
+
+<section id="compare">
+<p class="eyebrow">0⁠1 상⁠품 비⁠교 · 가⁠격⁠과 한⁠눈⁠에 보⁠기</p>
+<h2 class="h2m">우⁠리⁠는 싸⁠고 붐⁠비⁠지 않⁠지⁠만⁠, 안⁠내⁠가 없⁠어⁠요</h2>
+<div class="cmp-wrap">
+<div class="bars">
+<p class="course-h" style="font-size:24px">1⁠인 가⁠격 · 우⁠리 파⁠랑 · 연⁠트⁠래⁠블 초⁠록</p>
+<div class="bar us"><p class="bn">우⁠리 A⁠·⁠B</p><div class="bt"><div class="bf" style="width:20%"></div></div><p class="bv">8⁠,⁠0⁠0⁠0⁠원</p></div>
+<div class="bar us"><p class="bn">우⁠리 C⁠·⁠D</p><div class="bt"><div class="bf" style="width:20%"></div></div><p class="bv">8⁠,⁠0⁠0⁠0⁠원</p></div>
+<div class="bar"><p class="bn">연⁠트⁠래⁠블 오⁠전</p><div class="bt"><div class="bf" style="width:100%"></div></div><p class="bv">4⁠0⁠,⁠0⁠0⁠0⁠원</p></div>
+<div class="bar"><p class="bn">연⁠트⁠래⁠블 오⁠후</p><div class="bt"><div class="bf" style="width:100%"></div></div><p class="bv">4⁠0⁠,⁠0⁠0⁠0⁠원</p></div>
+</div>
+<table class="cmp2">
+<tr class="head"><th style="width:22%">항⁠목</th><th style="width:39%">우⁠리 빵⁠시⁠투⁠어</th><th style="width:39%">연⁠트⁠래⁠블 빵⁠티⁠칸</th></tr>
+<tr class="alt"><td>참⁠가⁠비</td><td>8⁠,⁠0⁠0⁠0⁠원 (⁠빵⁠값 따⁠로⁠)</td><td>4⁠0⁠,⁠0⁠0⁠0⁠원 (⁠토⁠·⁠일 4⁠5⁠,⁠0⁠0⁠0⁠원⁠)</td></tr>
+<tr><td>빵⁠집</td><td>코⁠스⁠마⁠다 4⁠곳</td><td>7⁠곳 (⁠+ 성⁠심⁠당 자⁠율⁠)</td></tr>
+<tr class="alt"><td>소⁠요 시⁠간</td><td>2⁠9⁠0⁠분</td><td>1⁠9⁠0⁠~⁠2⁠1⁠0⁠분</td></tr>
+<tr><td>출⁠발</td><td>대⁠전 트⁠래⁠블⁠라⁠운⁠지</td><td>대⁠전⁠역 동⁠광⁠장</td></tr>
+<tr class="alt"><td>혼⁠자 신⁠청</td><td>적⁠어⁠도 운⁠행 (⁠C⁠·⁠D⁠)</td><td>최⁠소 출⁠발 8⁠명</td></tr>
+<tr><td>안⁠내</td><td>차⁠량⁠·⁠기⁠사 (⁠인⁠솔⁠자 없⁠음⁠)</td><td>전⁠문 가⁠이⁠드 동⁠행</td></tr>
+<tr class="alt"><td>지⁠금 판⁠매</td><td>판⁠매 종⁠료 (⁠A⁠·⁠B⁠·⁠C⁠·⁠D⁠)</td><td>1⁠2⁠월 수⁠~⁠일 매⁠일 2⁠회</td></tr>
+</table>
+</div>
+<p class="src">출⁠처⁠: r⁠e⁠s⁠e⁠a⁠r⁠c⁠h⁠.⁠c⁠s⁠v 1⁠1⁠/⁠2⁠6⁠~⁠1⁠2⁠/⁠0⁠1⁠, 연⁠트⁠래⁠블⁠·⁠q⁠l⁠e⁠s⁠s 상⁠세⁠페⁠이⁠지 · 판⁠매 종⁠료⁠는 1⁠2⁠/⁠0⁠1 사⁠람 확⁠인 · 두 상⁠품⁠은 구⁠성⁠이 달⁠라 가⁠격⁠을 단⁠순 비⁠교⁠하⁠지 않⁠아⁠요</p>
+<div class="pg"></div>
+<aside>가격과 조건을 한눈에 보겠습니다. 그래프에서 우리 회사는 파랑, 연트래블은 초록입니다. 우리는 8천 원, 연트래블은 평일 출발 기준 4만 원이고 토요일과 일요일은 4만 5천 원입니다. 표를 보면 우리는 싸고, 혼자 신청해도 출발하고, 회차당 사람이 적습니다. 반면 연트래블은 전문 가이드가 함께 다닙니다. 가장 큰 차이는 마지막 줄입니다. 우리는 지금 모두 판매 종료라 팔 상품이 없고, 연트래블은 12월에도 매일 운영합니다. 두 상품은 구성이 달라 가격을 단순 비교하지는 않았습니다.</aside>
+</section>
+
+<section id="cards-them" class="them">
+<p class="eyebrow">0⁠1 상⁠품 비⁠교 · 상⁠품 카⁠드 · 연⁠트⁠래⁠블 빵⁠티⁠칸 순⁠례⁠버⁠스</p>
+<h2 class="h2m">오⁠전⁠반⁠과 오⁠후⁠반⁠, 둘 다 7⁠곳⁠을 가⁠이⁠드⁠와 함⁠께 돌⁠아⁠요</h2>
+<div class="two-col">
+<div class="col them cc">
+<div class="col-head"><p class="col-name">오⁠전⁠반 · 0⁠9⁠시 출⁠발</p><p class="col-price">4⁠0⁠,⁠0⁠0⁠0⁠원</p></div>
+<p class="ln muted">1⁠1⁠/⁠2⁠7⁠(⁠금⁠) 출⁠발 기⁠준⁠(⁠예⁠약⁠마⁠감⁠) · 달⁠력⁠에⁠는 날⁠짜⁠별⁠로 4⁠.⁠0⁠만 또⁠는 4⁠.⁠5⁠만</p>
+<p class="ln"><b>시⁠간⁠·⁠장⁠소</b> 0⁠9⁠:⁠0⁠0 → 1⁠2⁠:⁠1⁠0 (⁠3⁠시⁠간 1⁠0⁠분⁠) · 대⁠전⁠역 1⁠번⁠출⁠구⁠앞 호⁠국⁠철⁠도⁠광⁠장⁠(⁠동⁠광⁠장⁠)</p>
+<p class="ln"><b>1⁠인 참⁠여</b> 안⁠내 문⁠구 없⁠음 · 최⁠소 출⁠발 8⁠명</p>
+<div class="course">
+<p class="course-t">코⁠스 7⁠곳 · 순⁠서⁠대⁠로</p>
+<div class="course-g">
+<div class="course-c">
+<p class="stop"><b>①</b> 세⁠모⁠과⁠자⁠점</p>
+<p class="stop"><b>②</b> 파⁠티⁠세⁠린 소⁠신</p>
+<p class="stop"><b>③</b> 플⁠래⁠닛 에⁠그⁠타⁠르⁠트</p>
+<p class="stop"><b>④</b> 미⁠미⁠제⁠과⁠점</p>
+</div>
+<div class="course-c">
+<p class="stop"><b>⑤</b> 떡⁠반⁠집</p>
+<p class="stop"><b>⑥</b> 파⁠이⁠가⁠든 (⁠빵⁠한⁠모⁠금 2⁠호⁠점⁠)</p>
+<p class="stop"><b>⑦</b> 성⁠심⁠당 본⁠점⁠·⁠케⁠익⁠부⁠띠⁠크</p>
+</div>
+</div>
+<p class="course-n">※ ⑦⁠은 자⁠율⁠하⁠차 · 영⁠춘⁠모⁠찌⁠는 배⁠달⁠이⁠라 코⁠스⁠에⁠서 뺌</p>
+</div>
+<p class="ln"><b>포⁠함</b> 전⁠용⁠버⁠스⁠(⁠4⁠5⁠인⁠승⁠, 단⁠독⁠진⁠행⁠)⁠, 전⁠문⁠가⁠이⁠드 · <b>불⁠포⁠함</b> 여⁠행⁠자⁠보⁠험</p>
+<p class="ln"><b>후⁠기</b> 2⁠8⁠개 · 평⁠점 5⁠/⁠5 · 혼⁠자 온 후⁠기⁠: 보⁠이⁠는 후⁠기⁠에⁠는 없⁠음</p>
+</div>
+<div class="col them cc">
+<div class="col-head"><p class="col-name">오⁠후⁠반 · 1⁠3⁠시 출⁠발</p><p class="col-price">4⁠0⁠,⁠0⁠0⁠0⁠원</p></div>
+<p class="ln muted">1⁠1⁠/⁠2⁠7⁠(⁠금⁠) 출⁠발 기⁠준⁠(⁠출⁠발⁠확⁠정⁠) · 달⁠력⁠에⁠는 날⁠짜⁠별⁠로 4⁠.⁠0⁠만 또⁠는 4⁠.⁠5⁠만</p>
+<p class="ln"><b>시⁠간⁠·⁠장⁠소</b> 1⁠3⁠:⁠0⁠0 → 1⁠6⁠:⁠3⁠0 (⁠3⁠시⁠간 3⁠0⁠분⁠) · 대⁠전⁠역 1⁠번⁠출⁠구⁠앞 호⁠국⁠철⁠도⁠광⁠장⁠(⁠동⁠광⁠장⁠)</p>
+<p class="ln"><b>1⁠인 참⁠여</b> 안⁠내 문⁠구 없⁠음 · 최⁠소 출⁠발 8⁠명</p>
+<div class="course">
+<p class="course-t">코⁠스 7⁠곳 · 순⁠서⁠대⁠로</p>
+<div class="course-g">
+<div class="course-c">
+<p class="stop"><b>①</b> 쁘⁠띠 정⁠동⁠문⁠화⁠사</p>
+<p class="stop"><b>②</b> 콜⁠드⁠버⁠터⁠베⁠이⁠크⁠샵 3⁠호⁠점</p>
+<p class="stop"><b>③</b> 미⁠미⁠제⁠과⁠점</p>
+<p class="stop"><b>④</b> 떡⁠반⁠집</p>
+</div>
+<div class="course-c">
+<p class="stop"><b>⑤</b> 빵⁠정⁠거⁠장 (⁠손⁠수⁠베⁠이⁠커⁠리⁠, 키⁠키⁠오⁠븐 &amp; N⁠T⁠B⁠R⁠)</p>
+<p class="stop"><b>⑥</b> 파⁠이⁠가⁠든 (⁠빵⁠한⁠모⁠금 2⁠호⁠점⁠)</p>
+<p class="stop"><b>⑦</b> 성⁠심⁠당 본⁠점⁠·⁠케⁠익⁠부⁠띠⁠크</p>
+</div>
+</div>
+<p class="course-n">※ ⑦⁠은 자⁠율⁠하⁠차 · 종⁠료 뒤 성⁠심⁠당 대⁠전⁠역⁠점 자⁠율 방⁠문</p>
+</div>
+<p class="ln"><b>포⁠함</b> 전⁠용⁠버⁠스⁠(⁠4⁠5⁠인⁠승⁠·⁠1⁠7⁠인⁠승⁠)⁠, 전⁠문⁠가⁠이⁠드 · <b>불⁠포⁠함</b> 여⁠행⁠자⁠보⁠험⁠, 개⁠별 구⁠입 빵⁠값</p>
+<p class="ln"><b>후⁠기</b> 1⁠4⁠개 · 평⁠점 5⁠/⁠5 · 혼⁠자 온 후⁠기 있⁠음⁠(⁠"⁠혼⁠자⁠오⁠심 너⁠무 힘⁠들⁠거⁠같⁠은 느⁠낌⁠"⁠, 1⁠1⁠/⁠1⁠4⁠)</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>연트래블 상품 두 개입니다. 오전반은 9시에 대전역 동광장에서 출발해 12시 10분에 돌아오고, 오후반은 1시에 출발해 4시 반에 끝납니다. 둘 다 4만 원이고 최소 출발 인원은 여덟 명입니다. 빵집은 일곱 곳을 차례로 들르고 전문 가이드가 함께 다닙니다. 오전반 코스는 세모과자점, 파티세린 소신, 플래닛 에그타르트, 미미제과점, 떡반집, 파이가든, 성심당 본점 순서이고, 배달인 영춘모찌는 뺐습니다. 오후반은 쁘띠 정동문화사, 콜드버터베이크샵 3호점, 미미제과점, 떡반집, 빵정거장, 파이가든, 성심당 본점 순서입니다. 코스는 실제 코스 사진으로 확인했습니다. 오후반 후기에는 혼자 오면 힘들 것 같다는 말이 있는데, 혼자 오는 손님이 우리 고객이라 이 부분은 우리에게 기회가 될 수 있습니다.</aside>
+</section>
+
+<section id="cards-us" class="us">
+<p class="eyebrow">0⁠1 상⁠품 비⁠교 · 상⁠품 카⁠드 · 우⁠리 대⁠전⁠빵⁠시⁠투⁠어</p>
+<h2 class="h2m">A⁠·⁠B⁠코⁠스⁠와 C⁠·⁠D⁠코⁠스⁠, 코⁠스⁠마⁠다 동⁠네 빵⁠집 4⁠곳</h2>
+<div class="two-col">
+<div class="col us cc">
+<div class="col-head"><p class="col-name">A⁠·⁠B⁠코⁠스 · 9⁠월</p><p class="col-price">8⁠,⁠0⁠0⁠0⁠원</p></div>
+<p class="ln muted">2⁠0⁠2⁠6⁠-⁠0⁠9⁠-⁠0⁠5⁠~⁠0⁠9⁠-⁠2⁠7 일⁠정⁠의 일⁠반⁠석 가⁠격 (⁠판⁠매 종⁠료⁠)</p>
+<p class="ln"><b>시⁠간</b> A 1⁠0⁠:⁠0⁠0 → 1⁠4⁠:⁠5⁠0 · B 1⁠0⁠:⁠3⁠0 → 1⁠4⁠:⁠5⁠0 · 러⁠닝⁠타⁠임 2⁠9⁠0⁠분</p>
+<p class="ln"><b>장⁠소</b> 대⁠전 트⁠래⁠블⁠라⁠운⁠지 출⁠발</p>
+<p class="ln"><b>1⁠인 참⁠여</b> 안⁠내 문⁠구 없⁠음 · 최⁠소 출⁠발 인⁠원 못 찾⁠음</p>
+<div class="course">
+<div class="course-g">
+<div class="course-c">
+<p class="course-t">A 로⁠컬 빵⁠집</p>
+<p class="stop"><b>①</b> 꾸⁠드⁠뱅 베⁠이⁠커⁠스 하⁠우⁠스</p>
+<p class="stop"><b>②</b> 르⁠뺑 9⁠9⁠-⁠1</p>
+<p class="stop"><b>③</b> 연⁠선⁠흠 베⁠이⁠커⁠리</p>
+<p class="stop"><b>④</b> 캘⁠리⁠포⁠니⁠아 베⁠이⁠커⁠리</p>
+</div>
+<div class="course-c">
+<p class="course-t">B 인⁠기 빵⁠집</p>
+<p class="stop"><b>①</b> 몽⁠심 한⁠남⁠대⁠점</p>
+<p class="stop"><b>②</b> 슬⁠로⁠우⁠브⁠레⁠드</p>
+<p class="stop"><b>③</b> 콜⁠드⁠버⁠터⁠베⁠이⁠크⁠샵 시⁠청⁠점</p>
+<p class="stop"><b>④</b> 하⁠레⁠하⁠레 둔⁠산⁠점</p>
+</div>
+</div>
+</div>
+<p class="ln"><b>포⁠함</b> 투⁠어 차⁠량⁠, 기⁠사 · <b>불⁠포⁠함</b> 빵 구⁠매⁠비 등 개⁠인 경⁠비⁠, 중⁠식⁠, 빵 보⁠관⁠, 인⁠솔⁠자⁠, 여⁠행⁠자⁠보⁠험</p>
+<p class="ln"><b>후⁠기</b> 못 찾⁠음 (⁠예⁠약 페⁠이⁠지⁠에 후⁠기 칸⁠이 없⁠음⁠)</p>
+</div>
+<div class="col us cc">
+<div class="col-head"><p class="col-name">C⁠·⁠D⁠코⁠스 · 1⁠0⁠~⁠1⁠1⁠월</p><p class="col-price">8⁠,⁠0⁠0⁠0⁠원</p></div>
+<p class="ln muted">2⁠0⁠2⁠6⁠-⁠1⁠0⁠-⁠0⁠3⁠~⁠1⁠1⁠-⁠2⁠9 매⁠주 토⁠·⁠일⁠, 일⁠반 요⁠금 (⁠1⁠1⁠/⁠2⁠9 판⁠매 종⁠료⁠)</p>
+<p class="ln"><b>시⁠간</b> C 1⁠0⁠:⁠0⁠0 → 1⁠4⁠:⁠3⁠0 · D 1⁠0⁠:⁠3⁠0 → 1⁠4⁠:⁠5⁠0 · 러⁠닝⁠타⁠임 2⁠9⁠0⁠분</p>
+<p class="ln"><b>장⁠소</b> 대⁠전 트⁠래⁠블⁠라⁠운⁠지 출⁠발⁠·⁠도⁠착 (⁠대⁠전 동⁠구 중⁠앙⁠로 1⁠8⁠7⁠-⁠1⁠)</p>
+<p class="ln"><b>1⁠인 참⁠여</b> 안⁠내 문⁠구 없⁠음 · 최⁠소 인⁠원 없⁠음⁠(⁠"⁠적⁠어⁠도 예⁠정⁠대⁠로 운⁠행⁠"⁠) · 정⁠원 회⁠차⁠당 1⁠8⁠명</p>
+<div class="course">
+<div class="course-g">
+<div class="course-c">
+<p class="course-t">C 관⁠저⁠·⁠도⁠안</p>
+<p class="stop"><b>①</b> 관⁠저⁠당</p>
+<p class="stop"><b>②</b> 손⁠수⁠베⁠이⁠커⁠리</p>
+<p class="stop"><b>③</b> 키⁠푸⁠키⁠푸</p>
+<p class="stop"><b>④</b> 몽⁠심 도⁠안⁠점</p>
+</div>
+<div class="course-c">
+<p class="course-t">D 유⁠성⁠권</p>
+<p class="stop"><b>①</b> 그⁠린⁠베⁠이⁠커⁠리</p>
+<p class="stop"><b>②</b> 콜⁠마⁠르⁠브⁠레⁠드 어⁠은⁠점</p>
+<p class="stop"><b>③</b> 파⁠티⁠세⁠리 소⁠신 본⁠점</p>
+<p class="stop"><b>④</b> 콜⁠드⁠버⁠터⁠베⁠이⁠크⁠샵 시⁠청⁠점</p>
+</div>
+</div>
+</div>
+<p class="ln"><b>포⁠함</b> 투⁠어 차⁠량⁠(⁠중⁠형⁠버⁠스⁠)⁠, 기⁠사 · <b>불⁠포⁠함</b> 개⁠인 경⁠비⁠, 중⁠식⁠, 인⁠솔⁠자⁠, 여⁠행⁠자⁠보⁠험⁠, 빵 보⁠관⁠, 주⁠차 요⁠금</p>
+<p class="ln"><b>후⁠기</b> 못 찾⁠음 (⁠예⁠약 페⁠이⁠지⁠에 후⁠기 칸⁠이 없⁠음⁠)</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>우리 상품 두 개입니다. A·B코스는 9월, C·D코스는 10월부터 11월 29일까지 주말마다 운영했고 지금은 모두 판매 종료입니다. 참가비는 8천 원, 대전 트래블라운지에서 출발해 러닝타임 290분 동안 코스마다 동네 빵집 네 곳을 들릅니다. 포함은 차량과 기사뿐이고 인솔자는 없습니다. C·D코스는 신청 인원이 적어도 예정대로 운행하고 회차당 정원이 18명이라 혼자 오는 손님에게 좋은 조건인데, 페이지에 1인 참여 안내 문구는 없습니다. 예약 페이지에 후기 칸이 없어 후기는 찾지 못했습니다.</aside>
+</section>
+
+<section id="rv-them" class="them">
+<p class="eyebrow">0⁠2 후⁠기 · 연⁠트⁠래⁠블 1⁠0⁠개 (⁠2⁠0⁠2⁠6⁠-⁠1⁠2⁠-⁠0⁠1 열⁠어 봄 · C⁠l⁠a⁠u⁠d⁠e 요⁠약 · 사⁠람 확⁠인 전⁠)</p>
+<h2 class="h2m">가⁠이⁠드 칭⁠찬⁠이 많⁠고⁠, 아⁠쉬⁠움⁠은 모⁠두 사⁠람⁠·⁠운⁠영 문⁠제</h2>
+<div class="two-col">
+<div class="col them">
+<p class="col-name">오⁠전⁠반 · 후⁠기 2⁠9⁠개 중 5⁠개</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>1⁠1⁠/⁠2⁠9</b> 친⁠절⁠한 안⁠내⁠, 줄 안 서⁠고 품⁠절 없⁠이 원⁠하⁠는 빵⁠을 다 샀⁠다</p>
+<p class="ln"><span class="t-bad">아⁠쉬⁠움</span> <b>1⁠1⁠/⁠2⁠3</b> 가⁠이⁠드 말⁠실⁠수⁠(⁠"⁠친⁠구 엄⁠마⁠"⁠)⁠로 초⁠반⁠부⁠터 기⁠분⁠이 상⁠함 · 관⁠리⁠자 사⁠과 답⁠글</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>1⁠1⁠/⁠1⁠2</b> 함⁠께 간 사⁠람⁠들 매⁠너⁠가 좋⁠았⁠고 만⁠족</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>1⁠1⁠/⁠0⁠8</b> 오⁠픈 전 소⁠금⁠빵⁠, 뚜⁠벅⁠이⁠에⁠게 편⁠한 버⁠스⁠, 빵⁠빵⁠정⁠류⁠소</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>1⁠1⁠/⁠0⁠1</b> 빵⁠아⁠저⁠씨⁠·⁠빵⁠사⁠모⁠님⁠·⁠빵⁠딸 덕⁠분⁠에 즐⁠거⁠움</p>
+</div>
+<div class="col them">
+<p class="col-name">오⁠후⁠반 · 후⁠기 1⁠4⁠개 중 5⁠개</p>
+<p class="ln"><span class="t-half">반⁠반</span> <b>1⁠1⁠/⁠1⁠4</b> 일⁠부 품⁠절 · 차⁠량 쓰⁠레⁠기⁠, 성⁠심⁠당 안⁠내 부⁠족⁠, 본⁠점 줄⁠이 길⁠어 혼⁠자 오⁠면 힘⁠들 듯</p>
+<p class="ln"><span class="t-bad">아⁠쉬⁠움</span> <b>1⁠1⁠/⁠1⁠2</b> 빵⁠축⁠제 날 코⁠스 변⁠경⁠, 참⁠가⁠자 새⁠치⁠기 · 빵⁠빵⁠정⁠류⁠소⁠는 만⁠족</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>1⁠0⁠/⁠0⁠4</b> 대⁠전 구⁠석⁠구⁠석 빵⁠집⁠과 꿀⁠팁⁠, 사⁠인⁠·⁠빵⁠모⁠자</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>9⁠/⁠0⁠2</b> 빵⁠아⁠저⁠씨⁠·⁠빵⁠사⁠모⁠님 덕⁠분⁠에 즐⁠거⁠움</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>8⁠/⁠2⁠6</b> 재⁠미⁠있⁠고 친⁠절⁠한 설⁠명⁠, 시⁠간 가⁠는 줄 몰⁠랐⁠다 · 재⁠이⁠용 의⁠사</p>
+</div>
+</div>
+<div class="sumbar"><p><b>연⁠트⁠래⁠블 총⁠평</b> 좋⁠음 7 · 아⁠쉬⁠움⁠·⁠반⁠반 3⁠. 가⁠이⁠드⁠(⁠사⁠람⁠)⁠가 가⁠장 큰 장⁠점⁠이⁠면⁠서⁠, 문⁠제⁠가 생⁠기⁠는 곳⁠도 사⁠람⁠이⁠에⁠요⁠.</p></div>
+<div class="pg"></div>
+<aside>연트래블 후기 열 개입니다. 원래 문장은 이렇습니다. 오전반 11월 29일, 빵아저씨가 친절하게 안내했고 줄 서지 않고 품절 없이 원하는 빵을 다 샀으며 추천받은 빵이 다 맛있었다. 11월 23일, 가이드가 같이 온 친구를 두고 글쓴이에게 친구 엄마라고 말실수해 초반부터 기분이 상해 투어 재미가 반으로 줄었고, 관리자가 사과 답글을 달았다. 11월 12일, 함께 간 사람들 매너가 좋았고 만족했다. 11월 8일, 문 열기 전에 들어가 먹은 소금빵이 맛있었고, 차 없는 뚜벅이에게 버스 이동이 편했으며, 먼 빵집 빵을 모아 둔 빵빵정류소도 좋았다. 11월 1일, 빵아저씨·빵사모님·빵딸 덕분에 즐거웠다. 오후반 11월 14일, 딸과 KTX로 왔고 몇 곳은 품절이었지만 시그니처는 맛봤다. 오전 팀이 남긴 쓰레기가 차에 그대로였고 성심당 일정 안내가 부족했으며, 성심당 본점 줄이 길어 혼자 오면 힘들 것 같다고 했다. 팁은 대전역 성심당에서 먼저 사서 짐 보관함에 두고 타라는 것. 11월 12일, 빵축제 날이라 코스가 조금 바뀌었고 참가자 새치기가 많아 별로였지만 빵빵정류소는 만족했다. 10월 4일, 대전 구석구석 빵집을 가 보고 꿀팁을 들었으며 사인과 빵모자가 마음에 들었다. 9월 2일, 빵아저씨·빵사모님 덕분에 즐거웠다. 8월 26일, 설명이 재미있고 친절했으며 여러 빵을 편하게 사서 시간 가는 줄 몰랐고 다시 이용하겠다고 했다. 정리하면 연트래블은 가이드가 장점이자 문제의 원인입니다.</aside>
+</section>
+
+<section id="rv-us" class="us">
+<p class="eyebrow">0⁠2 후⁠기 · 우⁠리 빵⁠시⁠투⁠어 5⁠개⁠와 총⁠평 (⁠블⁠로⁠그⁠·⁠인⁠스⁠타⁠에⁠서 날⁠짜⁠에 상⁠관⁠없⁠이 모⁠음 · 사⁠람 확⁠인 전⁠)</p>
+<h2 class="h2m">우⁠리⁠는 "⁠값⁠과 자⁠유⁠"⁠, 연⁠트⁠래⁠블⁠은 "⁠사⁠람⁠"</h2>
+<div class="two-col">
+<div class="col us" style="flex:1.15">
+<p class="col-name">우⁠리 빵⁠시⁠투⁠어 · 5⁠개 (⁠좋⁠음 2 · 반⁠반 3⁠)</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>2⁠0⁠2⁠6⁠/⁠0⁠9⁠/⁠0⁠5 인⁠스⁠타</b> 올⁠해 B⁠코⁠스 그⁠대⁠로⁠(⁠몽⁠심⁠→⁠슬⁠로⁠우⁠브⁠레⁠드⁠→⁠콜⁠드⁠버⁠터⁠→⁠하⁠레⁠하⁠레⁠)⁠, 8⁠,⁠0⁠0⁠0⁠원⁠, 짐 보⁠관⁠이 편⁠함 · 탑⁠승⁠일 8⁠/⁠2⁠2⁠로 보⁠여 확⁠인 필⁠요</p>
+<p class="ln"><span class="t-half">반⁠반</span> <b>2⁠0⁠2⁠6⁠/⁠0⁠5⁠/⁠2⁠3 블⁠로⁠그</b> 싸⁠고 기⁠사⁠님 설⁠명 좋⁠음 · 배⁠차 간⁠격 길⁠고 일⁠반 버⁠스 같⁠음⁠, Q⁠R 오⁠류 · 5⁠월 순⁠환⁠형⁠(⁠다⁠른 상⁠품⁠으⁠로 보⁠임⁠)</p>
+<p class="ln"><span class="t-good">좋⁠음</span> <b>2⁠0⁠2⁠5⁠/⁠1⁠1⁠/⁠2⁠1 인⁠스⁠타</b> 4⁠번 내⁠려 주⁠고 다⁠시 태⁠워 줌⁠, 빵⁠으⁠로 다⁠섯 끼 · 1⁠년 전 코⁠스</p>
+<p class="ln"><span class="t-half">반⁠반</span> <b>2⁠0⁠2⁠5⁠/⁠1⁠1⁠/⁠0⁠1 블⁠로⁠그</b> A⁠코⁠스 "⁠서⁠바⁠이⁠벌⁠" 강⁠력 추⁠천 · 1⁠시 출⁠발 품⁠절⁠, 4⁠0⁠분 대⁠기⁠, 늦⁠으⁠면 버⁠스⁠가 떠⁠남 · 작⁠년⁠(⁠5⁠,⁠0⁠0⁠0⁠원⁠)</p>
+<p class="ln"><span class="t-half">반⁠반</span> <b>2⁠0⁠2⁠5⁠/⁠0⁠9⁠/⁠2⁠4 인⁠스⁠타</b> B⁠코⁠스 5⁠시⁠간 알⁠참⁠, 줄 안 섬 · 오⁠후 출⁠발⁠이⁠라 재⁠료⁠가 일⁠찍 떨⁠어⁠짐 · 작⁠년⁠(⁠5⁠,⁠0⁠0⁠0⁠원⁠)</p>
+</div>
+<div class="col">
+<p class="col-name">총⁠평 (⁠1⁠5⁠개⁠를 합⁠쳐 읽⁠은 해⁠석⁠, 가⁠정⁠)</p>
+<p class="ln"><b>우⁠리</b> 싸⁠고⁠(⁠5⁠,⁠0⁠0⁠0⁠→⁠8⁠,⁠0⁠0⁠0⁠원⁠)⁠, 먼 빵⁠집⁠까⁠지 데⁠려⁠다⁠주⁠고⁠, 버⁠스⁠가 빵 보⁠관⁠소 · 약⁠점⁠은 작⁠년 오⁠후 출⁠발 품⁠절⁠과 시⁠간 압⁠박⁠. 올⁠해 코⁠스 후⁠기⁠는 1⁠개⁠뿐</p>
+<p class="ln"><b>연⁠트⁠래⁠블</b> 가⁠이⁠드 안⁠내⁠, 줄 안 서⁠기⁠, 품⁠절 없⁠음⁠, 편⁠한 이⁠동 · 아⁠쉬⁠움⁠은 모⁠두 사⁠람⁠·⁠운⁠영</p>
+<p class="ln"><b>둘⁠을 견⁠주⁠면</b> 연⁠트⁠래⁠블⁠은 가⁠이⁠드⁠가 줄⁠과 품⁠절⁠을 막⁠아 주⁠고⁠, 우⁠리⁠는 싸⁠게 내⁠려 주⁠고 각⁠자 고⁠르⁠게 해⁠요⁠. 혼⁠자 고⁠르⁠기 어⁠려⁠운 우⁠리 고⁠객⁠에⁠게⁠는 안⁠내 없⁠이 시⁠간⁠에 쫓⁠기⁠는 방⁠식⁠이 빈⁠틈⁠이 될 수 있⁠어⁠요⁠.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>우리 빵시투어 후기 다섯 개입니다. 예약 페이지에 후기 칸이 없어서 날짜에 상관없이 블로그와 인스타에서 찾았고, 연트래블 체험과 섞인 글은 뺐습니다. 2026년 9월 5일 인스타 후기는 10시 30분 코스로 몽심, 슬로우브레드, 콜드버터베이크샵, 하레하레를 들렀고 귀여운 가방을 받았으며, 8천 원이라 저렴했고 트래블라운지에 짐을 맡겨 편했다고 합니다. 올해 B코스와 똑같아 가장 가치 있는 후기입니다. 2026년 5월 23일 블로그는 8천 원으로 빵집을 돌기 좋고 기사님이 노선 책자와 짧은 설명을 줬지만, 배차 간격이 길고 일반 버스와 비슷했으며 QR 하나가 열리지 않았다고 합니다. 5월 순환형이라 지금과 다른 상품으로 보입니다. 2025년 11월 21일 인스타는 빵집 앞에 네 번 내려 주고 다시 태워 줬고 빵으로 다섯 끼를 먹었다는 짧은 후기입니다. 2025년 11월 1일 블로그는 A코스가 줄 서고 뛰어다니는 서바이벌 같았지만 강력 추천했고, 먼 외곽 빵집까지 싸게 돌고 버스가 빵 보관소라 좋았지만, 1시 출발이라 품절이 많았고 콜드버터베이크샵에서 40분을 기다렸으며 시간 안에 못 오면 버스가 떠났다고 합니다. 2025년 9월 24일 인스타는 부산에서 당일치기로 B코스를 다녀와 5시간을 알차게 보냈지만 오후 출발이라 재료가 일찍 떨어졌다고 합니다. 총평으로, 우리는 값과 자유가 장점이고 시간 압박과 품절이 약점입니다.</aside>
+</section>
+
+<section id="gaps">
+<p class="eyebrow">0⁠3 아⁠쉬⁠운 점 · 7⁠가⁠지</p>
+<h2 class="h2m">우⁠리 빵⁠시⁠투⁠어⁠의 아⁠쉬⁠운 점</h2>
+<div class="g2">
+<div class="gc" style="--i:0"><h3>1⁠. 지⁠금 팔 상⁠품⁠이 없⁠어⁠요</h3><p class="ln">A⁠·⁠B⁠·⁠C⁠·⁠D 모⁠두 판⁠매 종⁠료⁠(⁠1⁠2⁠/⁠0⁠1 사⁠람 확⁠인⁠) · 연⁠트⁠래⁠블⁠은 1⁠2⁠월 매⁠일 운⁠영</p></div>
+<div class="gc" style="--i:1"><h3>2⁠. 정⁠보⁠와 후⁠기⁠가 쌓⁠이⁠지 않⁠아⁠요</h3><p class="ln">시⁠즌⁠마⁠다 가⁠격⁠·⁠시⁠간⁠·⁠방⁠식⁠이 바⁠뀌⁠고 후⁠기 칸⁠이 없⁠음 · 우⁠리 5⁠개 v⁠s 연⁠트⁠래⁠블 4⁠3⁠개</p></div>
+<div class="gc" style="--i:2"><h3>3⁠. 혼⁠자 온 손⁠님 안⁠내⁠가 없⁠어⁠요</h3><p class="ln">포⁠함⁠은 차⁠량⁠·⁠기⁠사⁠뿐 · "⁠가⁠이⁠드 설⁠명⁠을 원⁠하⁠면 빵⁠티⁠칸⁠"⁠이⁠라⁠는 소⁠개</p></div>
+<div class="gc" style="--i:3"><h3>4⁠. 품⁠절⁠과 시⁠간 압⁠박⁠이 있⁠었⁠어⁠요</h3><p class="ln">작⁠년 오⁠후 출⁠발 품⁠절⁠·⁠4⁠0⁠분 대⁠기⁠·⁠늦⁠으⁠면 출⁠발 · 올⁠해 오⁠전 출⁠발 효⁠과⁠는 확⁠인 전</p></div>
+<div class="gc" style="--i:4"><h3>5⁠. 장⁠점⁠을 알⁠리⁠지 않⁠아⁠요</h3><p class="ln">혼⁠자⁠여⁠도 출⁠발⁠·⁠회⁠차⁠당 1⁠8⁠명⁠·⁠동⁠네 빵⁠집 4⁠곳⁠인⁠데 1⁠인 안⁠내 문⁠구⁠가 없⁠음</p></div>
+<div class="gc" style="--i:5"><h3>6⁠. 성⁠심⁠당 연⁠계 안⁠내⁠가 없⁠어⁠요</h3><p class="ln">코⁠스⁠에 성⁠심⁠당⁠이 없⁠고⁠, 이⁠어 가⁠는 길⁠을 남⁠(⁠소⁠개 영⁠상⁠)⁠이 대⁠신 안⁠내</p></div>
+<div class="gc" style="--i:6"><h3>7⁠. 우⁠리 숫⁠자⁠를 몰⁠라⁠요</h3><p class="ln">예⁠약 인⁠원⁠, 8⁠,⁠0⁠0⁠0⁠원 구⁠성⁠, 문⁠의 수⁠, 방⁠문⁠·⁠클⁠릭 수⁠가 모⁠두 데⁠이⁠터 없⁠음</p></div>
+</div>
+<div class="sumbar"><p><b>한 줄⁠로</b> 싸⁠고⁠, 혼⁠자⁠여⁠도 출⁠발⁠하⁠고⁠, 붐⁠비⁠지 않⁠는 좋⁠은 재⁠료⁠가 있⁠는⁠데 — 팔 상⁠품⁠이 없⁠고⁠, 혼⁠자 온 손⁠님⁠을 안⁠내⁠하⁠지 못⁠하⁠고⁠, 장⁠점⁠을 알⁠리⁠지 않⁠아⁠요 (⁠가⁠정⁠)</p></div>
+<div class="pg"></div>
+<aside>비교와 후기를 합쳐 아쉬운 점을 일곱 가지로 정리했습니다. 첫째, 우리 A·B·C·D 예약 페이지가 모두 판매 종료라 팔 상품이 없고, 연트래블은 12월 수요일부터 일요일까지 매일 두 번 열려 있어 겨울 손님이 경쟁사로만 갑니다. 둘째, 작년 5천 원 오후 출발에서 올해 5월 순환형, 9월 A·B, 10~11월 C·D까지 시즌마다 바뀌고 예약 페이지에 후기 칸이 없어, 손님이 아는 건 소개글 하나뿐입니다. 찾은 후기는 우리 5개, 연트래블은 페이지에 43개입니다. 셋째, 포함 사항이 차량과 기사뿐이라 빵집을 못 고르는 우리 고객과 엇갈립니다. 소개 영상도 가이드 설명을 원하면 빵티칸이라고 합니다. 넷째, 작년 오후 출발 후기 두 개가 품절을 말했고 40분 대기와 늦으면 버스가 떠난다는 말이 있었습니다. 올해 오전 출발로 나아졌는지는 확인 전입니다. 다섯째, 혼자여도 출발하고 회차당 18명에 동네 빵집 네 곳이라는 장점이 있는데 1인 참여 안내가 없고, 밖에서는 아이 동반 가족용 싼 버스로 소개됩니다. 여섯째, 코스에 성심당이 없고 투어 뒤 성심당과 은행동으로 가라는 안내를 남이 대신하고 있습니다. 일곱째, 우리 예약 인원, 8천 원의 구성, 문의 수, 방문과 클릭 수가 모두 없어서 큰 결정을 숫자로 내리기 어렵습니다.</aside>
+</section>
+
+<section id="fixes">
+<p class="eyebrow">0⁠4 개⁠선⁠점 · 7⁠가⁠지 (⁠바⁠로 = 돈⁠이 거⁠의 안 듦 · 의⁠논 = 운⁠영⁠팀⁠과 정⁠함 · ★ = 먼⁠저 할 세 가⁠지⁠)</p>
+<h2 class="h2m">큰⁠돈⁠보⁠다 먼⁠저⁠: 안⁠내⁠문⁠, 장⁠부⁠, 메⁠뉴⁠판</h2>
+<table class="fx">
+<tr class="head"><th style="width:24%">할 일</th><th style="width:38%">바⁠로</th><th style="width:38%">의⁠논</th></tr>
+<tr class="first"><td>★ 1 다⁠음 운⁠영 일⁠정 미⁠리 알⁠리⁠기</td><td>판⁠매 종⁠료 페⁠이⁠지⁠에 다⁠음 일⁠정 안⁠내⁠·⁠알⁠림 받⁠는 곳</td><td>겨⁠울 주⁠말 회⁠차⁠를 열⁠지⁠, 다⁠음 시⁠작⁠일⁠을 정⁠할⁠지</td></tr>
+<tr><td>2 후⁠기⁠와 정⁠보⁠를 한⁠곳⁠에</td><td>시⁠즌⁠이 바⁠뀌⁠어⁠도 그⁠대⁠로⁠인 소⁠개 한 곳⁠에 모⁠으⁠기</td><td>투⁠어 끝⁠날 때 Q⁠R 후⁠기 · 공⁠식 홈⁠페⁠이⁠지 후⁠기 게⁠시⁠판⁠(⁠팀⁠원 의⁠견⁠)</td></tr>
+<tr class="first"><td>★ 3 빵 안⁠내⁠지 주⁠기</td><td>빵⁠집⁠별 대⁠표 빵⁠·⁠머⁠무⁠는 시⁠간⁠·⁠집⁠합 시⁠각 안⁠내⁠지</td><td>기⁠사⁠님 짧⁠은 소⁠개 · 가⁠이⁠드 채⁠용⁠은 마⁠지⁠막⁠에</td></tr>
+<tr><td>4 품⁠절⁠·⁠시⁠간 압⁠박 줄⁠이⁠기</td><td>오⁠전 출⁠발 뒤 품⁠절⁠이 줄⁠었⁠는⁠지 묻⁠기</td><td>머⁠무⁠는 시⁠간 늘⁠리⁠기⁠, 빵⁠집 픽⁠업 예⁠약⁠, 5⁠분 전 알⁠림</td></tr>
+<tr><td>5 장⁠점⁠을 첫 화⁠면⁠에</td><td>"⁠혼⁠자 신⁠청⁠해⁠도 출⁠발⁠" 등 세 줄⁠, A⁠I 버⁠튼⁠으⁠로 확⁠인</td><td>"⁠가⁠족⁠용⁠" 소⁠개⁠와 우⁠리 고⁠객⁠(⁠1⁠인⁠)⁠을 어⁠떻⁠게 맞⁠출⁠지</td></tr>
+<tr><td>6 성⁠심⁠당 가⁠는 길 알⁠려 주⁠기</td><td>안⁠내⁠지 뒤⁠에 성⁠심⁠당⁠·⁠은⁠행⁠동 가⁠는 길⁠(⁠걷⁠는 시⁠간 확⁠인 전⁠)</td><td>성⁠심⁠당⁠을 코⁠스⁠에 넣⁠을⁠지⁠, 나⁠눠 알⁠릴⁠지</td></tr>
+<tr class="first"><td>★ 7 우⁠리 숫⁠자⁠부⁠터 받⁠기</td><td>지⁠난 시⁠즌 회⁠차⁠별 예⁠약 인⁠원⁠·⁠8⁠,⁠0⁠0⁠0⁠원 구⁠성⁠·⁠문⁠의 수</td><td>다⁠음 시⁠즌⁠부⁠터 매⁠주 예⁠약 인⁠원⁠을 표⁠에 적⁠기</td></tr>
+</table>
+<div class="pg"></div>
+<aside>개선점도 아쉬운 점과 짝을 맞춰 일곱 가지입니다. 별표가 먼저 할 세 가지입니다. 첫째, 판매 종료 페이지에 다음 시즌 일정 안내와 SNS 같은 알림 받는 곳을 걸고, 겨울 주말 한두 회차를 열 수 있는지 의논합니다. 둘째, 시즌이 바뀌어도 그대로인 빵시투어 소개 한 곳에 코스, 가격, 지난 후기를 모읍니다. 투어가 끝날 때 QR 설문으로 후기를 받고, 제 의견으로 공식 홈페이지에 예약 확인된 참여자만 쓰는 후기 게시판을 엽니다. 참여 날짜와 코스를 고르고, 다른 참가자 얼굴 없는 사진과 후기 수가 함께 보이는 평점, 아쉬운 후기에도 관리자 답글을 답니다. 셋째, 빵집별 대표 빵, 머무는 시간, 다음 집합 시각을 적은 빵 안내지를 나눠 주고, 기사님이 이동 중에 다음 빵집을 짧게 소개할 수 있는지 봅니다. 가이드 채용은 참가비가 바뀌는 큰 결정이라 마지막에 생각합니다. 넷째, 오전 출발 뒤 품절이 줄었는지 묻고, 줄이 긴 빵집은 머무는 시간을 늘리거나 빵집과 투어 손님 픽업 예약을 이야기하고, 집합 5분 전 알림을 둡니다. 다섯째, 상세페이지 첫 화면에 혼자 신청해도 출발해요, 회차당 18명이라 붐비지 않아요, 동네 빵집 4곳을 데려다줘요를 쓰고 AI 버튼으로 확인한 뒤 올립니다. 여섯째, 안내지 뒤에 투어 끝나고 성심당과 은행동 가는 길을 넣습니다. 일곱째, 운영팀에서 지난 시즌 회차별 예약 인원, 8천 원에 든 것, 문의 종류별 건수를 받고, 다음 시즌부터 매주 예약 인원을 표에 적습니다. 한 줄로, 가이드 채용 같은 큰돈보다 먼저 닫힌 문에 안내문을 붙이고, 장부를 받고, 처음 온 손님에게 메뉴판을 쥐여 주자는 것입니다.</aside>
+</section>
+
+<section id="tools">
+<p class="eyebrow">도⁠구⁠와 일⁠의 순⁠서</p>
+<h2 class="h2m">A⁠I 보⁠내⁠기 전 확⁠인⁠, 그⁠리⁠고 매⁠주 도⁠는 그⁠로⁠스⁠루⁠프</h2>
+<div class="two-col">
+<div class="col">
+<p class="box-t">A⁠I 보⁠내⁠기 전 확⁠인 (⁠v⁠2 · 1⁠1⁠/⁠2⁠7⁠)</p>
+<p class="ln muted">홍⁠보 문⁠구⁠를 올⁠리⁠기 전⁠에 금⁠지⁠어⁠·⁠출⁠처 없⁠는 숫⁠자⁠·⁠효⁠능 암⁠시⁠가 없⁠는⁠지 확⁠인⁠받⁠는 버⁠튼</p>
+<div class="vstep">
+<div class="vs-i"><p class="vn">1</p><p class="ln">올⁠리⁠기 전 문⁠구⁠를 붙⁠여 넣⁠기</p></div>
+<div class="vs-i"><p class="vn">2</p><p class="ln">기⁠준 사⁠실⁠(⁠일⁠정⁠표⁠의 날⁠짜⁠·⁠장⁠소⁠·⁠수⁠량⁠) 붙⁠이⁠기 · 선⁠택</p></div>
+<div class="vs-i"><p class="vn">3</p><p class="ln">"⁠A⁠I 확⁠인 글 복⁠사⁠" 누⁠르⁠기</p></div>
+<div class="vs-i"><p class="vn">4</p><p class="ln">새 채⁠팅⁠에 붙⁠이⁠면 기⁠준 6⁠개⁠마⁠다 ✓⁠와 판⁠정</p></div>
+</div>
+<div class="verdict" style="margin:6px 0 0"><p class="ok" style="font-size:24px">보⁠내⁠도 돼⁠요</p><p class="re" style="font-size:24px">고⁠쳐⁠서 다⁠시</p><p class="hold" style="font-size:24px">보⁠류⁠(⁠사⁠람 확⁠인⁠)</p></div>
+<p class="ln muted">A⁠P⁠I 키 없⁠이 복⁠사⁠까⁠지⁠만 · 실⁠제 이⁠름⁠·⁠연⁠락⁠처⁠·⁠출⁠결⁠은 붙⁠이⁠지 않⁠아⁠요</p>
+</div>
+<div class="col">
+<p class="box-t">그⁠로⁠스⁠루⁠프 · 한 바⁠퀴 = 1⁠주 (⁠가⁠정⁠)</p>
+<div class="vstep">
+<div class="vs-i"><p class="vn">①</p><p class="ln"><b>리⁠서⁠치</b> 상⁠세⁠페⁠이⁠지 4⁠개⁠를 열⁠어 r⁠e⁠s⁠e⁠a⁠r⁠c⁠h⁠.⁠c⁠s⁠v⁠에 줄 더⁠하⁠기 · 매⁠일 9⁠시 자⁠동</p></div>
+<div class="vs-i hot"><p class="vn">②</p><p class="ln"><b>분⁠석 · 병⁠목</b> 어⁠제⁠·⁠지⁠난⁠주⁠와 바⁠뀐 값 찾⁠기 → 위⁠클⁠리⁠·⁠인⁠사⁠이⁠트⁠·⁠팀⁠장 보⁠고</p></div>
+<div class="vs-i"><p class="vn">③</p><p class="ln"><b>만⁠들⁠기</b> 홍⁠보 문⁠구 시⁠안 + A⁠I 보⁠내⁠기 전 확⁠인</p></div>
+<div class="vs-i"><p class="vn">④</p><p class="ln"><b>내⁠보⁠내⁠기</b> 사⁠람⁠이 확⁠인⁠한 글⁠만 올⁠리⁠기 (⁠예⁠정⁠)</p></div>
+<div class="vs-i"><p class="vn">⑤</p><p class="ln"><b>반⁠응 보⁠기</b> 예⁠약⁠·⁠문⁠의 숫⁠자⁠로 다⁠시 ①⁠에 넣⁠기 (⁠예⁠정⁠)</p></div>
+</div>
+</div>
+</div>
+<div class="pg"></div>
+<aside>MVP 아래에는 AI 보내기 전 확인 버튼이 있습니다. 올리기 전 홍보 문구와 일정표 같은 기준 사실을 붙이고 버튼을 누르면 AI에게 보낼 확인 글이 복사되고, 그걸 새 채팅에 붙이면 출처 있는 숫자만 쓰는지, 행사 숫자는 자리로 두는지, 금지어와 효능 암시가 없는지, 실제 행사일 때만 한정 표현을 쓰는지, 코스를 따라오면 된다는 말과 다음 행동이 있는지, 이렇게 여섯 기준마다 결과와 판정이 옵니다. 화면에 API 키를 넣지 않으려고 복사까지만 하게 만들었습니다. 오른쪽은 이 일이 매주 도는 순서입니다. 리서치는 매일 아침 9시에 자동으로 돌고, 지금 가장 막히는 곳은 바뀐 값을 찾는 분석 단계입니다. 내보내기와 반응 보기는 아직 예정입니다.</aside>
+</section>
+
+<section id="end" class="endx">
+<p class="eyebrow">배⁠운 점⁠과 다⁠음 단⁠계</p>
+<h2 class="h2m">경⁠쟁⁠사 숫⁠자⁠보⁠다 우⁠리 숫⁠자⁠가 먼⁠저⁠였⁠어⁠요</h2>
+<div class="row end-top">
+<div class="card good" style="--i:0"><p class="tag">배⁠운 점 1</p><h3>화⁠면⁠을 고⁠쳐⁠도 데⁠이⁠터⁠가 없⁠으⁠면 결⁠정⁠이 안 나⁠요</h3><p class="body">팀⁠장 역⁠할 시⁠험⁠이 3⁠점⁠에 머⁠물⁠다⁠, 사⁠람⁠이 확⁠인⁠한 값⁠을 넣⁠고 날⁠짜⁠·⁠정⁠할 것⁠을 정⁠리⁠한 뒤 4⁠점⁠이 됐⁠어⁠요⁠.</p></div>
+<div class="card good" style="--i:1"><p class="tag">배⁠운 점 2</p><h3>출⁠처⁠와 "⁠확⁠인 전⁠"⁠을 붙⁠이⁠니 믿⁠을 수 있⁠었⁠어⁠요</h3><p class="body">모⁠든 숫⁠자⁠에 조⁠사⁠일⁠·⁠출⁠처⁠를 달⁠고⁠, 모⁠르⁠는 건 "⁠못 찾⁠음⁠"⁠으⁠로 남⁠겼⁠어⁠요⁠.</p></div>
+</div>
+<div class="card us end-next" style="--i:2"><div class="nx-head"><p class="tag">다⁠음 단⁠계</p><h3>운⁠영 담⁠당⁠에⁠게 세 가⁠지 받⁠기</h3></div>
+<div class="nx-row">
+<div class="nx"><p class="nx-n">1</p><p class="nx-t">1⁠2⁠월 일⁠정⁠이 있⁠는⁠지</p></div>
+<div class="nx"><p class="nx-n">2</p><p class="nx-t">지⁠난 시⁠즌 회⁠차⁠별 예⁠약 인⁠원</p></div>
+<div class="nx"><p class="nx-n">3</p><p class="nx-t">8⁠,⁠0⁠0⁠0⁠원⁠에 들⁠어 있⁠는 것</p></div>
+</div>
+</div>
+<div class="pg"></div>
+<aside>이번에 배운 점은 두 가지입니다. 첫째, 화면을 아무리 고쳐도 우리 쪽 데이터가 없으면 결정이 나지 않았습니다. 팀장 역할로 시험해 보니 점수가 3점에 머물다가, 사람이 직접 확인한 값을 넣고 비교 날짜와 정할 것을 정리한 뒤에야 4점으로 올랐습니다. 둘째, 모든 숫자에 출처와 확인 여부를 붙이니 믿고 쓸 수 있었습니다. 다음 단계는 운영 담당에게 12월 일정, 지난 시즌 예약 인원, 8천 원에 무엇이 들어 있는지를 받는 것입니다. 이어서 시연 영상과 실제 MVP 화면을 보여 드리겠습니다.</aside>
+</section>
+
+<section id="video-full" class="vfs">
+<img src="/_blob/ae37e0a428488e84042166a2a22ea287" data-video="/_blob/5fb4e2c96d4a1df7e1e01c9c66bfd9b2" alt="경쟁 비교표 사용법 영상 전체 화면: 메뉴, 가격 막대, 걸러 보기, 검색, 자세히 보기, 후기 탭, 펴기, AI 확인을 차례로 누르는 화면" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;background:#000000">
+<aside>이제 경쟁 비교표를 실제로 어떻게 쓰는지 1분 10초짜리 영상으로 보여 드리겠습니다. 소리는 없고 자막과 분홍 테두리로 누를 곳을 표시했습니다. 먼저 위 메뉴로 각 칸에 바로 가고, 가격 막대로 연트래블과 우리 가격을 견줍니다. 걸러 보기를 펴서 경쟁사를 하나 고르면 그 회사 상품만 남고, 보일 칸 칩을 끄면 카드에서 그 칸이 빠집니다. 검색창에 성심당처럼 빵집 이름이나 시간, 가격을 넣으면 해당 카드만 남습니다. 카드의 자세히 보기로 가격 기준과 포함 사항을 보고, 후기는 탭으로 오전반, 오후반, 우리 빵시투어를 골라 봅니다. 아쉬운 점과 개선점은 7개 모두 펴기로 한 번에 펴고, 마지막으로 AI 보내기 전 확인에 문구를 붙여 확인 글을 복사합니다.</aside>
+</section>
+<section id="mvp-open" class="mvpo">
+<p class="eyebrow">시⁠연 · M⁠V⁠P 화⁠면</p>
+<h2 class="mo-t">이⁠제 M⁠V⁠P⁠를 직⁠접<br>보⁠여 드⁠릴⁠게⁠요</h2>
+<p class="mo-s">대⁠전⁠빵⁠시⁠투⁠어 경⁠쟁 비⁠교 M⁠V⁠P · 검⁠색 · 상⁠품 카⁠드 · 개⁠선⁠점 · A⁠I 확⁠인</p>
+<p class="mo-b"><a href="https://claude.ai/artifact/Rgxwp5gAETgRmgUBZsYmYV">M⁠V⁠P 화⁠면 열⁠기 →</a></p>
+<div class="pg"></div>
+<aside>이제 실제 MVP 화면을 열어 보여 드리겠습니다. 검색창에 성심당을 넣어 찾고, 상품 카드를 넘기고, 아쉬운 점과 개선점을 펴 보고, AI 확인 글을 만드는 버튼까지 보여 드리겠습니다. 들어 주셔서 감사합니다.</aside>
+</section>
+</body></html>
