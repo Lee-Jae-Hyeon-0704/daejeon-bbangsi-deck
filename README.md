@@ -6,6 +6,7 @@
 
 - 발표 슬라이드(14장): https://claude.ai/artifact/FkdffToncUM1YF82nxYawM
 - MVP 화면(경쟁 비교표): https://claude.ai/artifact/Rgxwp5gAETgRmgUBZsYmYV
+- MVP 화면(GitHub 예비 주소): https://lee-jae-hyeon-0704.github.io/daejeon-bbangsi-deck/mvp.html
 - 사용법 영상: `사용법영상.mp4` (1분 10초, 소리 없음, 분홍 테두리 = 누를 곳)
 
 ## 슬라이드 순서
@@ -29,6 +30,7 @@
 
 ## 폴더
 
+- `mvp.html` MVP 화면 원본(한 파일). 위 GitHub 예비 주소로 열면 검색·걸러 보기·펴기 버튼이 움직이고, AI 버튼은 확인 글을 복사하는 데까지만 해요(키 없음)
 - `project/deck.json` 슬라이드 순서와 묶음
 - `project/deck.css` 모든 장이 같이 쓰는 모양
 - `project/slides/*.html` 장마다 한 파일, 끝의 `<aside>`는 발표자 노트
